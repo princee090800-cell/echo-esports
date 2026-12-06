@@ -12,15 +12,15 @@ export default function PrivacyPage() {
     { t: "Questions", d: `For any question about your enquiry or your information, contact the café directly — Basavanagudi at ${business.branches[0].phoneDisplay} or Shanti Nagar at ${business.branches[1].phoneDisplay}.` },
   ];
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 lg:px-8 lg:pt-32">
-      <PageHead index="P" label="Privacy policy" title="Your information, handled simply." copy="Last updated: December 2026." />
-      <div className="mt-10 max-w-3xl border-t border-navy/15">
+    <section className="mx-auto max-w-wide px-4 pb-20 pt-28 sm:px-6 lg:px-10 lg:pt-36">
+      <PageHead chapter="Privacy" kicker="Privacy policy" title="Your information, handled simply." copy="Last updated: December 2026." />
+      <div className="mt-12 max-w-3xl border-t border-line">
         {sections.map((s, i) => (
-          <section key={s.t} className="flex gap-4 border-b border-navy/10 py-6">
-            <span className="font-mono text-sm font-bold text-olive">0{i + 1}</span>
+          <section key={s.t} className="flex gap-4 border-b border-line py-7">
+            <span className="font-mono text-sm font-bold text-brass">0{i + 1}</span>
             <div>
-              <h2 className="font-display text-2xl font-semibold uppercase text-navy">{s.t}</h2>
-              <p className="mt-2 text-base leading-relaxed text-navy/75">{s.d}</p>
+              <h2 className="font-display text-2xl font-semibold uppercase text-bone">{s.t}</h2>
+              <p className="mt-2 text-base leading-relaxed text-ash">{s.d}</p>
             </div>
           </section>
         ))}

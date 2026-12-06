@@ -2,12 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: light; }
+:root { color-scheme: dark; }
 html { scroll-behavior: smooth; }
-body { @apply bg-cream text-navy font-body antialiased; overflow-x: hidden; }
-::selection { background: #44336B; color: #FFFFFF; }
+body { @apply bg-ink text-bone font-body antialiased; overflow-x: hidden; }
+::selection { background: #C9A25E; color: #0A0B0F; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid #44336B; outline-offset: 3px;
+  outline: 2px solid #C9A25E; outline-offset: 3px;
 }
 img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
@@ -15,67 +15,56 @@ img { max-width: 100%; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-/* ---- New editorial type system (redesign 2026-12-06) ---- */
-.hero-display { font-family: var(--font-display), sans-serif; letter-spacing: -0.01em; line-height: 0.92; text-transform: uppercase; }
+/* ---- v3 editorial type system ---- */
+.hero-display { font-family: var(--font-display), sans-serif; letter-spacing: -0.015em; line-height: 0.92; text-transform: uppercase; }
+.display { font-family: var(--font-display), sans-serif; text-transform: uppercase; line-height: 0.98; letter-spacing: -0.01em; }
 .eyebrow { font-family: var(--font-mono), monospace; letter-spacing: 0.28em; text-transform: uppercase; font-size: 0.68rem; }
-.display { font-family: var(--font-display), sans-serif; text-transform: uppercase; line-height: 0.98; }
+.serif-accent { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; }
 
-/* Horizontal slide reveal — replaces the old fade-up (translate-y) language */
-@keyframes slideIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
-.slide-in { animation: slideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
-@keyframes waveReveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.wave-reveal { animation: waveReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Reveal — quiet fade + small rise. No slide-in, no wave wipe. */
+@keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+/* Hero Ken Burns — very slow drift on the real photo, barely there */
+@keyframes kenBurns { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+.ken-burns { animation: kenBurns 16s ease-out both; }
+
+/* Film grain over the hero — hides the softness of the small real photo */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Splash — kept ~1s, session-once */
 @keyframes introOut { to { opacity: 0; visibility: hidden; } }
 .press-start { animation: introOut 0.4s ease 0.9s both; }
-
 @keyframes blinkCaret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 .blink { animation: blinkCaret 1s step-end infinite; }
 
-/* Frequency-wave pattern (splash backdrop only) */
-.wave-bg {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='48' viewBox='0 0 72 48'%3E%3Cg stroke='%23A69AC6' stroke-opacity='0.22' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='6' y1='18' x2='6' y2='30'/%3E%3Cline x1='16' y1='10' x2='16' y2='38'/%3E%3Cline x1='26' y1='20' x2='26' y2='28'/%3E%3Cline x1='36' y1='6' x2='36' y2='42'/%3E%3Cline x1='46' y1='14' x2='46' y2='34'/%3E%3Cline x1='56' y1='20' x2='56' y2='28'/%3E%3Cline x1='66' y1='10' x2='66' y2='38'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 72px 48px;
-}
-
-/* Outline echo treatment — used in the NEW way: stacked, repeated,
-   decreasing-opacity echoes running down the hero rail and the footer. */
-.echo-outline {
-  -webkit-text-stroke: 1.5px rgba(166, 154, 198, 0.55);
-  color: transparent;
-}
-.echo-outline-dark {
-  -webkit-text-stroke: 1.5px rgba(68, 51, 107, 0.35);
-  color: transparent;
-}
-.echo-outline-faint {
-  -webkit-text-stroke: 1px rgba(68, 51, 107, 0.22);
-  color: transparent;
-}
-
-/* Animated frequency bars (splash + logo) — KEPT, Wordmark depends on it */
+/* Animated frequency bars — KEPT, Wordmark depends on it */
 @keyframes freqPulse {
   0%, 100% { transform: scaleY(0.35); }
   50% { transform: scaleY(1); }
 }
 .freq-bar { transform-origin: center; animation: freqPulse 0.9s ease-in-out infinite; }
 
-/* Marquee ticker */
-@keyframes marqueeMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { animation: marqueeMove 28s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
-
-/* Editorial plate — framed photograph with an offset frame + caption rail */
-.plate-frame { position: relative; }
-.plate-frame::before {
-  content: ""; position: absolute; inset: 0;
-  border: 1.5px solid #44336B; transform: translate(12px, 12px);
-  pointer-events: none;
+/* Frequency-wave pattern (splash backdrop only) */
+.wave-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='48' viewBox='0 0 72 48'%3E%3Cg stroke='%23C9A25E' stroke-opacity='0.25' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='6' y1='18' x2='6' y2='30'/%3E%3Cline x1='16' y1='10' x2='16' y2='38'/%3E%3Cline x1='26' y1='20' x2='26' y2='28'/%3E%3Cline x1='36' y1='6' x2='36' y2='42'/%3E%3Cline x1='46' y1='14' x2='46' y2='34'/%3E%3Cline x1='56' y1='20' x2='56' y2='28'/%3E%3Cline x1='66' y1='10' x2='66' y2='38'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 48px;
 }
 
-/* Horizontal scroll strip (gallery / setup) — no visible scrollbar */
-.hstrip { scrollbar-width: none; -ms-overflow-style: none; }
-.hstrip::-webkit-scrollbar { display: none; }
+/* Hairline helpers */
+.rule { border-color: rgba(237, 233, 223, 0.14); }
 
-/* Pill button */
-.btn-pill { border-radius: 999px; }
+/* Sharp buttons — no rounding anywhere in v3 */
+.btn-solid { @apply inline-flex items-center justify-center gap-2 bg-bone px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-ink transition-colors hover:bg-brass; }
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 border border-lineStrong px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-bone transition-colors hover:border-bone hover:bg-bone/5; }
+.btn-brass { @apply inline-flex items-center justify-center gap-2 bg-brass px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-ink transition-colors hover:bg-brassDeep hover:text-bone; }
+
+/* Sharp form fields on dark */
+.field { @apply w-full border border-lineStrong bg-coal px-4 py-3 text-sm text-bone outline-none placeholder:text-ash2 focus:border-brass; }
+.field-label { @apply mb-1.5 block font-mono text-[0.65rem] uppercase tracking-[0.22em] text-ash; }
+
+/* Date input calendar icon on dark */
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85); }

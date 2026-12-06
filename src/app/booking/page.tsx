@@ -9,30 +9,30 @@ export const metadata: Metadata = { title: "Book a Session — Echo Esports Gami
 
 export default function BookingPage() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 lg:px-8 lg:pt-32">
-      <PageHead index="B" label="Booking" title="Book your session." copy="An enquiry, not a confirmed booking: the café confirms availability and pricing after you send it on WhatsApp. No account, no payment." />
-      <div className="mt-10 grid gap-10 lg:grid-cols-12">
+    <section className="mx-auto max-w-wide px-4 pb-20 pt-28 sm:px-6 lg:px-10 lg:pt-36">
+      <PageHead chapter="Booking" kicker="Book a session" title="Your game. Your arena." copy="An enquiry, not a confirmed booking: the café confirms availability and pricing after you send it on WhatsApp. No account, no payment." />
+      <div className="mt-12 grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-8">
-          <div className="rounded-2xl border border-navy/15 bg-warmwhite p-5 sm:p-8">
+          <div className="border border-line bg-coal p-5 sm:p-8">
             <BookingFlow />
           </div>
-          <p className="mt-6 text-xs leading-relaxed text-navy/55">
+          <p className="mt-6 text-xs leading-relaxed text-ash">
             No account is created and no payment is collected here. Your details go only into the WhatsApp message you choose to send to the branch you selected. See the <Link href="/privacy" className="underline underline-offset-4">Privacy Policy</Link>.
           </p>
         </div>
         <aside className="lg:col-span-4">
           <div className="lg:sticky lg:top-24">
-            <p className="eyebrow text-olive">How it works</p>
+            <p className="eyebrow text-brass">How it works</p>
             <div className="mt-5"><HowItWorks /></div>
-            <div className="mt-8 border-l-2 border-olive pl-4 text-sm leading-relaxed text-navy/65">
+            <div className="mt-8 border-l-2 border-brass pl-4 text-sm leading-relaxed text-ash">
               Hours differ across directories — Basavanagudi {business.branches[0].hours}, Shanti Nagar {business.branches[1].hours} (as listed — confirm). Preferred times are requests, not confirmed availability.
             </div>
           </div>
         </aside>
       </div>
-      <div className="mt-14">
-        <p className="eyebrow text-olive">Good to know</p>
-        <h2 className="display mt-4 text-[clamp(1.9rem,4vw,2.8rem)] font-semibold text-navy">Questions, answered straight.</h2>
+      <div className="mt-16">
+        <p className="eyebrow text-brass">Good to know</p>
+        <h2 className="display mt-4 text-[clamp(1.9rem,4vw,2.8rem)] font-semibold text-bone">Questions, answered straight.</h2>
         <div className="mt-8"><Faq /></div>
       </div>
     </section>

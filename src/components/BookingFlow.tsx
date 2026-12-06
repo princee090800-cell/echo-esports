@@ -16,6 +16,7 @@ function timesForBranch(branch: { hoursStart: string; hoursEnd: string }): strin
   return out.length ? out : ["18:00"];
 }
 const DURATIONS = ["1 hour", "2 hours", "3 hours", "4 hours", "5 hours"];
+const STEP_NAMES = ["Location", "Experience", "Session", "Details", "Review"];
 
 export default function BookingFlow() {
   const [step, setStep] = useState(1);
@@ -52,179 +53,205 @@ export default function BookingFlow() {
     [branchLabel, expName, date, time, duration, players, name]
   );
 
-  const canNext2 = date !== "" && time !== "";
-  const canNext3 = name.trim().length >= 2;
+  const canNext3 = date !== "" && time !== "";
+  const canNext4 = name.trim().length >= 2;
 
-  const field = "w-full rounded-full border border-navy/25 bg-warmwhite px-4 py-3 text-sm text-navy outline-none focus:border-navy";
-  const label = "mb-1.5 block font-mono text-[0.65rem] uppercase tracking-[0.22em] text-navy/60";
-  const chip = (active: boolean) => `rounded-full border px-3.5 py-2.5 text-sm font-medium transition-colors ${active ? "border-navy bg-navy text-warmwhite" : "border-navy/25 bg-warmwhite text-navy hover:border-navy"}`;
+  const chip = (active: boolean) => `border px-4 py-2.5 text-sm font-medium transition-colors ${active ? "border-bone bg-bone text-ink" : "border-lineStrong bg-coal text-bone hover:border-bone"}`;
 
   return (
     <div>
-      {/* Stepper — horizontal timeline with connecting line */}
-      <ol className="relative mb-8 flex flex-wrap gap-2" aria-label="Booking steps">
-        <span className="absolute left-0 right-0 top-1/2 hidden border-t border-navy/20 sm:block" aria-hidden="true" />
-        {["Branch & experience", "Session", "Your details", "Review", "Player pass"].map((s, i) => (
-          <li key={s} className={`relative z-10 flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.16em] ${step === i + 1 ? "bg-navy text-warmwhite" : step > i + 1 ? "bg-olive text-warmwhite" : "bg-warmwhite text-navy/60 ring-1 ring-navy/20"}`}>
-            {step > i + 1 ? <Check className="h-3.5 w-3.5" /> : <span>0{i + 1}</span>} {s}
-          </li>
-        ))}
-      </ol>
+      {/* Stepper v3 — minimal: step count + thin brass progress bar. No pills (v2), no ticket dashes (v1).
+          Steps 1–5 are the enquiry; the player pass is the outcome, not step 6. */}
+      {step <= 5 ? (
+        <div className="mb-8 border-b border-line pb-5">
+          <div className="flex items-baseline justify-between gap-4">
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.24em] text-brass">Step 0{step} / 05 — {STEP_NAMES[step - 1]}</p>
+            <p className="hidden font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ash sm:block">{STEP_NAMES.map((s, i) => (i + 1 === step ? `[ ${s} ]` : s)).join("  ·  ")}</p>
+          </div>
+          <div className="mt-4 h-px w-full bg-line">
+            <div className="h-px bg-brass transition-all duration-500" style={{ width: `${(step / 5) * 100}%` }} />
+          </div>
+        </div>
+      ) : (
+        <div className="mb-8 border-b border-line pb-5">
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.24em] text-brass">Enquiry complete — your player pass</p>
+          <div className="mt-4 h-px w-full bg-brass" />
+        </div>
+      )}
 
       {step === 1 && (
         <div>
-          <h2 className="display text-3xl font-semibold text-navy">Choose your branch &amp; experience</h2>
-          <div className="mt-5">
-            <label htmlFor="branch" className={label}>Branch — your choice carries through the whole booking</label>
-            <select id="branch" value={branchId} onChange={(e) => setBranchId(e.target.value)} className={field}>
-              {business.branches.map((b) => (
-                <option key={b.id} value={b.id}>{b.label} — {b.shortAddress} · {b.phoneDisplay}</option>
-              ))}
-            </select>
-            <p className="mt-2 text-xs text-navy/60">{branch.address} · Hours {branch.hours}{branch.hoursVerified ? "" : " (as listed — confirm)"} · {branch.rating} ★ on Google (as listed).</p>
-          </div>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {experiences.map((e) => (
-              <button key={e.id} type="button" onClick={() => setExperience(e.id)} aria-pressed={experience === e.id} className={`rounded-2xl border-2 p-5 text-left transition-colors ${experience === e.id ? "border-navy bg-cream" : "border-navy/15 bg-warmwhite hover:border-navy/40"}`}>
-                <span className="flex items-center justify-between">
-                  <span className="font-display text-2xl font-semibold uppercase text-navy">{e.name}</span>
-                  {experience === e.id && <Check className="h-5 w-5 text-olive" />}
+          <h2 className="display text-3xl font-semibold text-bone">Choose your branch</h2>
+          <p className="mt-2 text-sm text-ash">Your choice carries through the whole booking. Two branches, one standard.</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {business.branches.map((b, i) => (
+              <button key={b.id} type="button" onClick={() => setBranchId(b.id)} aria-pressed={branchId === b.id} className={`border p-6 text-left transition-colors ${branchId === b.id ? "border-brass bg-coal" : "border-line bg-coal/50 hover:border-lineStrong"}`}>
+                <span className="flex items-baseline justify-between">
+                  <span className="font-mono text-xs font-bold text-brass">0{i + 1}</span>
+                  {branchId === b.id && <Check className="h-5 w-5 text-brass" />}
                 </span>
-                <span className="mt-1 block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-olive">{e.tagline}</span>
-                <span className="mt-2 block text-sm leading-relaxed text-navy/70">{e.description}</span>
-                <span className="mt-2 block text-xs text-navy/60">{e.players}{e.note ? ` · ${e.note}` : ""}</span>
+                <span className="display mt-3 block text-2xl font-semibold text-bone">{b.name}</span>
+                <span className="serif-accent mt-1 block text-xl text-brass">{b.shortAddress}</span>
+                <span className="mt-3 block text-sm leading-relaxed text-ash">{b.address}</span>
+                <span className="mt-3 block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-ash">Hours {b.hours}{b.hoursVerified ? "" : " (as listed — confirm)"} · {b.rating} ★ on Google (as listed)</span>
+                <span className="mt-2 block text-sm text-ash">{b.phoneDisplay}</span>
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => setStep(2)} className="mt-6 btn-pill bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Continue →</button>
+          <button type="button" onClick={() => setStep(2)} className="btn-solid mt-7">Continue →</button>
         </div>
       )}
 
       {step === 2 && (
         <div>
-          <h2 className="display text-3xl font-semibold text-navy">Session preferences</h2>
-          <p className="mt-2 text-sm text-navy/65">Preferred times only — {branch.name} confirms availability. Listed hours: {branch.hours}{branch.hoursVerified ? "" : " (as listed — confirm)"}.</p>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            <div>
-              <label htmlFor="date" className={label}>Preferred date</label>
-              <input id="date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className={field} />
-            </div>
-            <div>
-              <label htmlFor="time" className={label}>Preferred start time</label>
-              <select id="time" value={time} onChange={(e) => setTime(e.target.value)} className={field}>
-                {TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
-              </select>
-            </div>
-            <div>
-              <span className={label} id="dur-label">Session duration</span>
-              <div className="flex flex-wrap gap-2" role="group" aria-labelledby="dur-label">
-                {DURATIONS.map((d) => <button key={d} type="button" onClick={() => setDuration(d)} aria-pressed={duration === d} className={chip(duration === d)}>{d}</button>)}
-              </div>
-            </div>
-            <div>
-              <span className={label} id="pl-label">Number of players</span>
-              <div className="flex flex-wrap gap-2" role="group" aria-labelledby="pl-label">
-                {[1, 2, 3, 4, 5, 6].map((n) => <button key={n} type="button" onClick={() => setPlayers(n)} aria-pressed={players === n} className={chip(players === n)}>{n}</button>)}
-                <span className="self-center text-xs text-navy/55">More than 6? Mention it in notes.</span>
-              </div>
-            </div>
+          <h2 className="display text-3xl font-semibold text-bone">Choose your experience</h2>
+          <p className="mt-2 text-sm text-ash">At {branch.name}. Details and availability are confirmed by the café for your session.</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {experiences.map((e) => (
+              <button key={e.id} type="button" onClick={() => setExperience(e.id)} aria-pressed={experience === e.id} className={`border p-6 text-left transition-colors ${experience === e.id ? "border-brass bg-coal" : "border-line bg-coal/50 hover:border-lineStrong"}`}>
+                <span className="flex items-center justify-between">
+                  <span className="font-display text-2xl font-semibold uppercase text-bone">{e.name}</span>
+                  {experience === e.id && <Check className="h-5 w-5 text-brass" />}
+                </span>
+                <span className="mt-1 block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-brass">{e.tagline}</span>
+                <span className="mt-2 block text-sm leading-relaxed text-ash">{e.description}</span>
+                <span className="mt-2 block text-xs text-ash">{e.players}{e.note ? ` · ${e.note}` : ""}</span>
+              </button>
+            ))}
           </div>
-          {error && <p role="alert" className="mt-4 text-sm font-medium text-red-800">{error}</p>}
-          <div className="mt-6 flex gap-3">
-            <button type="button" onClick={() => setStep(1)} className="btn-pill border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy">← Back</button>
-            <button type="button" onClick={() => { if (!canNext2) { setError("Please choose a preferred date and start time."); return; } setError(""); setStep(3); }} className="btn-pill bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Continue →</button>
+          <div className="mt-7 flex gap-3">
+            <button type="button" onClick={() => setStep(1)} className="btn-ghost">← Back</button>
+            <button type="button" onClick={() => setStep(3)} className="btn-solid">Continue →</button>
           </div>
         </div>
       )}
 
       {step === 3 && (
         <div>
-          <h2 className="display text-3xl font-semibold text-navy">Your details</h2>
-          <p className="mt-2 text-sm text-navy/65">Only what the café needs to confirm your enquiry. No account, no payment.</p>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <h2 className="display text-3xl font-semibold text-bone">Session preferences</h2>
+          <p className="mt-2 text-sm text-ash">Preferred times only — {branch.name} confirms availability. Listed hours: {branch.hours}{branch.hoursVerified ? "" : " (as listed — confirm)"}.</p>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="name" className={label}>Your name *</label>
-              <input id="name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aarav Sharma" className={field} />
+              <label htmlFor="date" className="field-label">Preferred date</label>
+              <input id="date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="field" />
             </div>
             <div>
-              <label htmlFor="phone" className={label}>Contact number (optional)</label>
-              <input id="phone" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 98XXX XXXXX" className={field} />
+              <label htmlFor="time" className="field-label">Preferred start time</label>
+              <select id="time" value={time} onChange={(e) => setTime(e.target.value)} className="field">
+                {TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
+              </select>
             </div>
-            <div className="sm:col-span-2">
-              <label htmlFor="notes" className={label}>Booking notes (optional)</label>
-              <textarea id="notes" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Favourite games, extra players, birthday or private event, anything the café should know…" className={field} />
+            <div>
+              <span className="field-label" id="dur-label">Session duration</span>
+              <div className="flex flex-wrap gap-2" role="group" aria-labelledby="dur-label">
+                {DURATIONS.map((d) => <button key={d} type="button" onClick={() => setDuration(d)} aria-pressed={duration === d} className={chip(duration === d)}>{d}</button>)}
+              </div>
+            </div>
+            <div>
+              <span className="field-label" id="pl-label">Number of players</span>
+              <div className="flex flex-wrap gap-2" role="group" aria-labelledby="pl-label">
+                {[1, 2, 3, 4, 5, 6].map((n) => <button key={n} type="button" onClick={() => setPlayers(n)} aria-pressed={players === n} className={chip(players === n)}>{n}</button>)}
+                <span className="self-center text-xs text-ash">More than 6? Mention it in notes.</span>
+              </div>
             </div>
           </div>
-          {error && <p role="alert" className="mt-4 text-sm font-medium text-red-800">{error}</p>}
-          <div className="mt-6 flex gap-3">
-            <button type="button" onClick={() => setStep(2)} className="btn-pill border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy">← Back</button>
-            <button type="button" onClick={() => { if (!canNext3) { setError("Please enter your name so the café knows who is enquiring."); return; } setError(""); setStep(4); }} className="btn-pill bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Review enquiry →</button>
+          {error && <p role="alert" className="mt-4 text-sm font-medium text-red-400">{error}</p>}
+          <div className="mt-7 flex gap-3">
+            <button type="button" onClick={() => setStep(2)} className="btn-ghost">← Back</button>
+            <button type="button" onClick={() => { if (!canNext3) { setError("Please choose a preferred date and start time."); return; } setError(""); setStep(4); }} className="btn-solid">Continue →</button>
           </div>
         </div>
       )}
 
       {step === 4 && (
         <div>
-          <h2 className="display text-3xl font-semibold text-navy">Review your enquiry</h2>
-          <dl className="mt-5 divide-y divide-navy/10 rounded-2xl border border-navy/15 bg-cream">
-            {[["Branch", branchLabel], ["Experience", expName], ["Preferred date", date], ["Preferred time", time], ["Duration", duration], ["Players", String(players)], ["Name", name], ...(phone ? [["Contact", phone]] as [string, string][] : []), ...(notes ? [["Notes", notes]] as [string, string][] : []), ["Estimated cost", "Enquire for current rates"]].map(([k, v]) => (
-              <div key={k} className="flex flex-col gap-0.5 px-5 py-3 sm:flex-row sm:justify-between">
-                <dt className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-navy/55">{k}</dt>
-                <dd className="text-sm font-medium text-navy">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-3 text-xs leading-relaxed text-navy/60">No rates are published on the café&apos;s official website, so no estimate is shown. The café confirms pricing when it replies.</p>
-          <div className="mt-6 flex gap-3">
-            <button type="button" onClick={() => setStep(3)} className="btn-pill border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy">← Back</button>
-            <button type="button" onClick={() => setStep(5)} className="btn-pill bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Get my player pass →</button>
+          <h2 className="display text-3xl font-semibold text-bone">Your details</h2>
+          <p className="mt-2 text-sm text-ash">Only what the café needs to confirm your enquiry. No account, no payment.</p>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="name" className="field-label">Your name *</label>
+              <input id="name" type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aarav Sharma" className="field" />
+            </div>
+            <div>
+              <label htmlFor="phone" className="field-label">Contact number (optional)</label>
+              <input id="phone" type="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="e.g. 98XXX XXXXX" className="field" />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="notes" className="field-label">Booking notes (optional)</label>
+              <textarea id="notes" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Favourite games, extra players, birthday or private event, anything the café should know…" className="field" />
+            </div>
+          </div>
+          {error && <p role="alert" className="mt-4 text-sm font-medium text-red-400">{error}</p>}
+          <div className="mt-7 flex gap-3">
+            <button type="button" onClick={() => setStep(3)} className="btn-ghost">← Back</button>
+            <button type="button" onClick={() => { if (!canNext4) { setError("Please enter your name so the café knows who is enquiring."); return; } setError(""); setStep(5); }} className="btn-solid">Review enquiry →</button>
           </div>
         </div>
       )}
 
       {step === 5 && (
         <div>
-          <h2 className="display text-3xl font-semibold text-navy">Your player pass</h2>
-          {/* Player pass — clean bordered panel with a violet rail (no ticket styling) */}
-          <div className="relative mt-6 overflow-hidden rounded-2xl border border-navy/20 bg-cream">
+          <h2 className="display text-3xl font-semibold text-bone">Review your enquiry</h2>
+          <dl className="mt-6 divide-y divide-line border border-line bg-coal">
+            {[["Branch", branchLabel], ["Experience", expName], ["Preferred date", date], ["Preferred time", time], ["Duration", duration], ["Players", String(players)], ["Name", name], ...(phone ? [["Contact", phone]] as [string, string][] : []), ...(notes ? [["Notes", notes]] as [string, string][] : []), ["Estimated cost", "Enquire for current rates"]].map(([k, v]) => (
+              <div key={k} className="flex flex-col gap-0.5 px-5 py-3 sm:flex-row sm:justify-between">
+                <dt className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-ash">{k}</dt>
+                <dd className="text-sm font-medium text-bone">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs leading-relaxed text-ash">No rates are published on the café&apos;s official website, so no estimate is shown. The café confirms pricing when it replies.</p>
+          <div className="mt-7 flex gap-3">
+            <button type="button" onClick={() => setStep(4)} className="btn-ghost">← Back</button>
+            <button type="button" onClick={() => setStep(6)} className="btn-brass">Get my player pass →</button>
+          </div>
+        </div>
+      )}
+
+      {step === 6 && (
+        <div>
+          <h2 className="display text-3xl font-semibold text-bone">Your player pass</h2>
+          {/* Player pass v3 — dark arcade ticket: brass top rule, mono details,
+             "BOOKING REQUEST — NOT CONFIRMED" as a stamped band. */}
+          <div className="relative mt-6 overflow-hidden border border-line bg-coal">
+            <div className="h-1 w-full bg-brass" aria-hidden="true" />
             <div className="flex flex-col sm:flex-row">
-              <div className="w-full bg-olive sm:w-2" aria-hidden="true" />
               <div className="flex-1 px-6 py-6">
                 <div className="flex items-center justify-between">
-                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-olive">Echo Esports Gaming Cafe</p>
-                  <Ticket className="h-5 w-5 text-clay" aria-hidden="true" />
+                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-brass">Echo Esports Gaming Cafe</p>
+                  <Ticket className="h-5 w-5 text-brass" aria-hidden="true" />
                 </div>
-                <p className="display mt-2 text-4xl font-semibold uppercase text-navy">{expName}</p>
-                <p className="mt-1 font-mono text-xs tracking-wider text-navy/60">{branchLabel}</p>
+                <p className="display mt-3 text-4xl font-semibold uppercase text-bone">{expName}</p>
+                <p className="serif-accent mt-1 text-xl text-brass">{branchLabel}</p>
                 <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
-                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-navy/50">Date</p><p className="font-medium text-navy">{date}</p></div>
-                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-navy/50">Time</p><p className="font-medium text-navy">{time}</p></div>
-                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-navy/50">Duration</p><p className="font-medium text-navy">{duration}</p></div>
-                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-navy/50">Players</p><p className="font-medium text-navy">{players}</p></div>
-                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-navy/50">Player</p><p className="font-medium text-navy">{name}</p></div>
-                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-navy/50">Est. cost</p><p className="font-medium text-navy">Enquire</p></div>
+                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-ash">Date</p><p className="font-medium text-bone">{date}</p></div>
+                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-ash">Time</p><p className="font-medium text-bone">{time}</p></div>
+                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-ash">Duration</p><p className="font-medium text-bone">{duration}</p></div>
+                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-ash">Players</p><p className="font-medium text-bone">{players}</p></div>
+                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-ash">Player</p><p className="font-medium text-bone">{name}</p></div>
+                  <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-ash">Est. cost</p><p className="font-medium text-bone">Enquire</p></div>
                 </div>
               </div>
-              <div className="flex items-center justify-center bg-navy px-6 py-5">
-                <p className="text-center font-display text-xl font-semibold uppercase leading-tight text-warmwhite">Booking request<br />— not confirmed —</p>
+              <div className="flex items-center justify-center border-t border-dashed border-lineStrong bg-ink px-6 py-5 sm:border-l sm:border-t-0">
+                <p className="text-center font-display text-xl font-semibold uppercase leading-tight text-bone">Booking request<br /><span className="text-brass">— not confirmed —</span></p>
               </div>
             </div>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-navy/65">
+          <p className="mt-3 text-sm leading-relaxed text-ash">
             This is an enquiry, not a confirmed booking. Send it to {branch.name} on WhatsApp — the café will confirm availability and pricing. Nothing has been sent yet.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <a href={whatsappLink(message, branchId)} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center gap-2 btn-pill bg-olive px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-warmwhite hover:bg-oliveDeep">
+            <a href={whatsappLink(message, branchId)} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center gap-2 bg-brass px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-ink hover:bg-brassDeep hover:text-bone">
               <MessageCircle className="h-4 w-4" /> Send on WhatsApp
             </a>
-            <a href={branch.phoneHref} className="inline-flex flex-1 items-center justify-center gap-2 btn-pill border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-navy hover:bg-cream">
+            <a href={branch.phoneHref} className="inline-flex flex-1 items-center justify-center gap-2 border border-lineStrong px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-bone hover:border-bone">
               <Phone className="h-4 w-4" /> Call {branch.phoneDisplay}
             </a>
-            <button type="button" onClick={() => { navigator.clipboard.writeText(message).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); }); }} className="inline-flex flex-1 items-center justify-center gap-2 btn-pill border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-navy hover:bg-cream">
+            <button type="button" onClick={() => { navigator.clipboard.writeText(message).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); }); }} className="inline-flex flex-1 items-center justify-center gap-2 border border-lineStrong px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-bone hover:border-bone">
               <Copy className="h-4 w-4" /> {copied ? "Copied!" : "Copy summary"}
             </button>
           </div>
-          <button type="button" onClick={() => { setStep(1); }} className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-navy/60 underline underline-offset-4 hover:text-navy">Start a new enquiry</button>
+          <button type="button" onClick={() => { setStep(1); }} className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-ash underline underline-offset-4 hover:text-bone">Start a new enquiry</button>
         </div>
       )}
     </div>

@@ -46,6 +46,9 @@ export const business = {
       rating: "5.0",
       verified: true,
       source: "Brief + Justdial/KHEL-O (hours differ across directories — to confirm)",
+      // Nearest metro, per GamingNation's Echo review (Aug 2026) — a
+      // third-party guide, not the café. Shown as a guide, not a fact.
+      metro: "Nearest metro: Jayanagar or Rashtriya Vidyalaya Road, then auto to National High School Road (per GamingNation guide)",
     },
     {
       id: "shanti-nagar",
@@ -70,6 +73,7 @@ export const business = {
       rating: "4.9",
       verified: true,
       source: "Brief (hours as listed — to confirm)",
+      metro: "Nearest metro: Shanti Nagar (Purple Line), Andree Road a short walk/auto from the station (per GamingNation guide)",
     },
   ],
   // No hardware specifications are published for Echo Esports (see
@@ -132,7 +136,7 @@ export const experiences: {
     players: "Solo or squad",
     available: true,
     note: "Specs not published — enquire.",
-    href: "/pc-gaming",
+    href: "/gaming#pc-gaming",
   },
   {
     id: "ps5",
@@ -143,7 +147,7 @@ export const experiences: {
     players: "1–4 players",
     available: true,
     note: "Confirm availability per branch.",
-    href: "/console-gaming",
+    href: "/gaming#playstation-5",
   },
   {
     id: "casual",
@@ -176,7 +180,7 @@ export const experiences: {
     players: "2–6+ players",
     available: true,
     note: "Groups of 6+ — mention in notes.",
-    href: "/squad-booking",
+    href: "/gaming#squad-gaming",
   },
 ];
 

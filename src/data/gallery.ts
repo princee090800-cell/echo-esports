@@ -1,13 +1,18 @@
-// Gallery data. "real: true" = a genuine venue photograph supplied by the
-// owner. "real: false" = a supplemental image — generated for this site, or
-// a product-reference photograph supplied by the owner — never presented as
+// Gallery data — v3 (2026-12-06).
+// "real: true" = a genuine venue photograph supplied by the owner.
+// "real: false" = a supplemental image — generated for this site, or a
+// product-reference photograph supplied by the owner — never presented as
 // a venue photograph.
+//
+// CLAN-CHAIRS DECISION (v3): public/images/real/clan-chairs.webp ("CLAN
+// GAMING" chairs) is NOT in this list and the file has been REMOVED from
+// public/ — it shows another brand's chairs and must never be presented
+// as Echo's venue. It is not published anywhere in v3.
 export const galleryItems = [
   { src: "/images/real/echo-hall.webp", alt: "Real venue photograph: Echo's dark-blue PC hall with rows of stations", caption: "The Echo hall", real: true },
   { src: "/images/real/pc-stations-blue.webp", alt: "Real venue photograph: a row of PC gaming stations with blue and red lighting", caption: "PC stations", real: true },
   { src: "/images/real/player-red-room.webp", alt: "Real venue photograph: a young player focused on a PC game in a red-lit room", caption: "In the zone", real: true },
   { src: "/images/real/players-arena.webp", alt: "Real venue photograph: two players gaming on PCs in a bright arena", caption: "Squad session", real: true },
-  { src: "/images/real/clan-chairs.webp", alt: "Real venue photograph: a row of red and black gaming chairs with PCs", caption: "Clan chairs", real: true },
   { src: "/images/real/merch-wall.webp", alt: "Real venue photograph: the red merch wall with Echo tees, figurines and drinks on the counter", caption: "Merch & refreshments", real: true },
   { src: "/images/sup-headset-macro.webp", alt: "Macro photograph of a gaming headset with lavender rim light", caption: "Headset macro", real: false },
   { src: "/images/sup-keyboard-macro.webp", alt: "Macro photograph of a mechanical gaming keyboard with violet backlight", caption: "Keyboard macro", real: false },

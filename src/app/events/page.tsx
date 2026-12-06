@@ -9,19 +9,25 @@ export const metadata: Metadata = { title: "Events & Tournaments — Echo Esport
 export default function EventsPage() {
   return (
     <>
-      <section className="bg-cream pb-14 pt-28 lg:pt-32">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <PageHead index="E" label="Esports events" title="What's on." copy="Genuine announcements only. This page stays empty until the café confirms a real event." />
-          <div className="mt-10 border-t border-navy/15">
-            <div className="flex gap-4 border-b border-navy/10 py-6">
-              <span className="font-mono text-sm font-bold text-olive">00</span>
+      <section className="pb-16 pt-28 lg:pt-36">
+        <div className="mx-auto max-w-wide px-4 sm:px-6 lg:px-10">
+          <PageHead chapter="Events" kicker="Tournaments & events" title="What's on." copy="Genuine announcements only. This page stays empty until the café confirms a real event — no dates, prize pools or sponsors are invented here." />
+          <div className="mt-12 border-t border-line">
+            <div className="flex gap-4 border-b border-line py-8">
+              <span className="font-mono text-sm font-bold text-brass">00</span>
               <div>
-                <p className="flex items-center gap-2 font-display text-2xl font-semibold uppercase text-navy"><CalendarX className="h-6 w-6 text-olive" aria-hidden="true" /> No events announced yet</p>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy/65">No tournaments, prize pools, sponsors or dates are listed here, because none have been confirmed. When the café announces an event, it will appear here with real details — and on Instagram first.</p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <a href={business.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn-pill inline-flex items-center gap-2 bg-navy px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive"><Instagram className="h-4 w-4" /> Check Instagram for announcements</a>
-                  <Link href="/squad-booking" className="btn-pill inline-flex items-center gap-2 border border-navy/30 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy hover:bg-warmwhite">Squad &amp; group bookings <ArrowRight className="h-4 w-4" /></Link>
+                <p className="flex items-center gap-3 font-display text-2xl font-semibold uppercase text-bone sm:text-3xl"><CalendarX className="h-7 w-7 text-brass" aria-hidden="true" /> No events announced yet</p>
+                <p className="serif-accent mt-3 text-2xl text-brass">The calendar is quiet — for now.</p>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ash">
+                  No tournaments, prize pools, sponsors or dates are listed here, because none have been confirmed. Third-party guides mention weekly scrims, but no dated, owner-confirmed event exists — so nothing is advertised. When the café announces an event, it will appear here with real details — and on Instagram first.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href={business.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn-solid"><Instagram className="h-4 w-4" /> Follow {business.instagramHandle} for announcements</a>
+                  <Link href="/booking" className="btn-ghost">Book a group session <ArrowRight className="h-4 w-4" /></Link>
                 </div>
+                <p className="mt-5 max-w-2xl text-xs leading-relaxed text-ash2">
+                  Planning a private or group booking? Enquire through the booking page and mention it in the notes — the café confirms whether it can host your group. Private bookings are an enquiry, not an advertised service.
+                </p>
               </div>
             </div>
           </div>

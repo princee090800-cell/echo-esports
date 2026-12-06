@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Manrope, IBM_Plex_Mono } from "next/font/google";
+import { Space_Grotesk, Manrope, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -9,12 +9,13 @@ import { business } from "@/config/business";
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", weight: ["500", "600", "700"] });
 const body = Manrope({ subsets: ["latin"], variable: "--font-body" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["400", "500", "700"] });
+const serif = Instrument_Serif({ subsets: ["latin"], variable: "--font-serif", weight: ["400"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://princee090800-cell.github.io/echo-esports"),
-  title: { default: "Echo Esports Gaming Cafe — Find Your Frequency | Gaming Café, Bengaluru", template: "%s | Echo Esports Gaming Cafe" },
+  title: { default: "Echo Esports Gaming Cafe — Your Game. Your Arena. | Bengaluru", template: "%s | Echo Esports Gaming Cafe" },
   description:
-    "Echo Esports Gaming Cafe, Bengaluru — PC gaming, PlayStation 5 and group gaming across two branches: Basavanagudi and Shanti Nagar. Find your frequency. Book your session.",
+    "Echo Esports Gaming Cafe, Bengaluru — competitive gaming, incredible setups and a community that shares your passion. PC gaming, PlayStation 5 and group gaming across Basavanagudi and Shanti Nagar.",
   keywords: ["Echo Esports", "gaming cafe Bengaluru", "gaming cafe Basavanagudi", "gaming cafe Shanti Nagar", "PC gaming Bengaluru", "PS5 gaming Bengaluru", "esports cafe Bengaluru", "gaming_ki_dukaan"],
   openGraph: {
     type: "website",
@@ -48,13 +49,13 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${serif.variable}`}>
       <head>
         <link rel="icon" href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/favicon.svg`} type="image/svg+xml" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-navy focus:text-warmwhite focus:px-4 focus:py-2">Skip to content</a>
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-brass focus:text-ink focus:px-4 focus:py-2">Skip to content</a>
         <Nav />
         <main id="main">{children}</main>
         <Footer />
