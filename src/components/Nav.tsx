@@ -15,6 +15,7 @@ const links = [
 
 // Frequency-bars wordmark — text only. Echo's official logo is not
 // redesigned here; the wordmark is a clearly temporary text mark.
+// KEPT UNCHANGED in the 2026-12-06 redesign — do not modify.
 export function Wordmark({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2.5" aria-label="Echo Esports Gaming Cafe — home">
@@ -53,25 +54,25 @@ export default function Nav() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-all ${scrolled ? "border-b border-warmwhite/10 bg-navy/95 shadow-[0_2px_20px_rgba(0,0,0,0.4)]" : "border-b border-warmwhite/10 bg-gradient-to-b from-navy/80 to-transparent"}`}>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-all ${scrolled ? "border-b border-navy/15 bg-cream/95 shadow-[0_2px_20px_rgba(17,24,39,0.12)]" : "border-b border-navy/10 bg-cream/80"}`}>
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Wordmark />
+          <span className="rounded-sm bg-navy px-3 py-1.5"><Wordmark /></span>
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className={`group relative font-mono text-[0.72rem] uppercase tracking-[0.18em] ${pathname === l.href ? "text-warmwhite" : "text-warmwhite/70 hover:text-warmwhite"}`}>
+              <Link key={l.href} href={l.href} className={`group relative font-mono text-[0.72rem] uppercase tracking-[0.18em] ${pathname === l.href ? "text-navy" : "text-navy/60 hover:text-navy"}`}>
                 {l.label}
-                <span className={`absolute -bottom-1.5 left-0 h-[2px] bg-signature transition-all duration-300 ${pathname === l.href ? "w-full" : "w-0 group-hover:w-full"}`} aria-hidden="true" />
+                <span className={`absolute -bottom-1.5 left-0 h-[2px] bg-olive transition-all duration-300 ${pathname === l.href ? "w-full" : "w-0 group-hover:w-full"}`} aria-hidden="true" />
               </Link>
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <a href={business.branches[0].phoneHref} className="hidden items-center gap-1.5 font-mono text-[0.72rem] tracking-wider text-warmwhite/70 hover:text-warmwhite md:flex" aria-label="Call Basavanagudi">
+            <a href={business.branches[0].phoneHref} className="hidden items-center gap-1.5 font-mono text-[0.72rem] tracking-wider text-navy/60 hover:text-navy md:flex" aria-label="Call Basavanagudi">
               <Phone className="h-3.5 w-3.5" /> {business.branches[0].phoneDisplay}
             </a>
-            <Link href="/booking" className="hidden items-center gap-2 rounded-sm bg-signature px-4 py-2.5 font-mono text-[0.72rem] font-bold uppercase tracking-[0.18em] text-warmwhite transition-colors hover:bg-crimson sm:inline-flex">
+            <Link href="/booking" className="btn-pill hidden items-center gap-2 bg-olive px-5 py-2.5 font-mono text-[0.72rem] font-bold uppercase tracking-[0.18em] text-warmwhite transition-colors hover:bg-oliveDeep sm:inline-flex">
               Book a Session <span aria-hidden="true">→</span>
             </Link>
-            <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-sm border border-warmwhite/30 text-warmwhite lg:hidden">
+            <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full border border-navy/25 text-navy lg:hidden">
               <Menu className="h-5 w-5" />
             </button>
           </div>
@@ -82,14 +83,14 @@ export default function Nav() {
         <div className="fixed inset-0 z-[90] flex flex-col bg-navy" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="flex h-[72px] items-center justify-between px-4 sm:px-6">
             <Wordmark light />
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-sm border border-warmwhite/30 text-warmwhite">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-full border border-warmwhite/30 text-warmwhite">
               <X className="h-5 w-5" />
             </button>
           </div>
           <nav className="flex flex-1 flex-col justify-center gap-1 overflow-y-auto px-6" aria-label="Mobile">
             {[{ href: "/", label: "Home" }, ...links, { href: "/games", label: "Game Library" }, { href: "/gallery", label: "Gallery" }, { href: "/about", label: "About" }, { href: "/contact", label: "Contact" }].map((l, i) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="fade-up border-b border-warmwhite/10 py-3 font-display text-4xl font-semibold uppercase text-warmwhite" style={{ animationDelay: `${0.05 * i}s` }}>
-                <span className="mr-3 font-mono text-xs text-clay">0{i + 1}</span>{l.label}
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="slide-in flex items-baseline gap-4 border-b border-warmwhite/10 py-3 font-display text-3xl font-semibold uppercase text-warmwhite" style={{ animationDelay: `${0.05 * i}s` }}>
+                <span className="font-mono text-xs font-bold text-clay">0{i + 1}</span>{l.label}
               </Link>
             ))}
             <p className="pt-5 font-mono text-[0.65rem] uppercase tracking-[0.28em] text-warmwhite/50">Branches</p>
@@ -100,8 +101,8 @@ export default function Nav() {
             ))}
           </nav>
           <div className="flex gap-3 px-6 pb-8">
-            <Link href="/booking" onClick={() => setOpen(false)} className="flex-1 rounded-sm bg-signature py-3.5 text-center font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite">Book a Session</Link>
-            <a href={business.branches[0].whatsappBase} target="_blank" rel="noopener noreferrer" className="flex flex-1 items-center justify-center gap-2 rounded-sm border border-warmwhite/40 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite">
+            <Link href="/booking" onClick={() => setOpen(false)} className="btn-pill flex-1 bg-olive py-3.5 text-center font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite">Book a Session</Link>
+            <a href={business.branches[0].whatsappBase} target="_blank" rel="noopener noreferrer" className="btn-pill flex flex-1 items-center justify-center gap-2 border border-warmwhite/40 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite">
               <MessageCircle className="h-4 w-4" /> WhatsApp
             </a>
           </div>

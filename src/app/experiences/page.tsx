@@ -1,53 +1,36 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { business, experiences } from "@/config/business";
-import { Reveal, SectionHeading, FinalCta } from "@/components/Shared";
+import { experiences } from "@/config/business";
+import { FinalCta, PageHead } from "@/components/Shared";
+import { FrequencyMatcher } from "@/components/Features";
 
-export const metadata: Metadata = { title: "Experiences — Echo Esports Gaming Cafe", description: "PC gaming, PlayStation 5, casual, competitive and group gaming at Echo Esports Gaming Cafe, Bengaluru — Basavanagudi and Shanti Nagar." };
-
-const images: Record<string, string> = {
-  pc: "/images/real/echo-hall.webp",
-  ps5: "/images/sup-ps5-controller.webp",
-  casual: "/images/real/players-arena.webp",
-  competitive: "/images/sup-squad.webp",
-  group: "/images/real/clan-chairs.webp",
-};
+export const metadata: Metadata = { title: "Experiences — Echo Esports Gaming Cafe", description: "Five ways to play at Echo Esports Gaming Cafe, Bengaluru: PC gaming, PlayStation 5, casual, competitive and group gaming." };
 
 export default function ExperiencesPage() {
   return (
     <>
-      <section className="bg-cream pb-16 pt-28 lg:pt-32">
+      <section className="bg-cream pb-14 pt-28 lg:pt-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="All experiences" title="Find your frequency." copy="Five ways to play at Echo — across Basavanagudi and Shanti Nagar. Availability and setup vary by branch; the café confirms the details for your session." />
+          <PageHead index="01" label="Experiences" title="Five ways in." copy="PC gaming, PlayStation 5, casual, competitive and group play — across Basavanagudi and Shanti Nagar. Pick a row and book." />
+          <div className="mt-10 border-t border-navy/15">
+            {experiences.map((e, i) => (
+              <Link key={e.id} href={e.href} className="group grid gap-2 border-b border-navy/10 py-6 transition-colors hover:bg-warmwhite sm:grid-cols-12 sm:items-baseline">
+                <span className="font-mono text-sm font-bold text-olive sm:col-span-1">0{i + 1}</span>
+                <span className="display text-2xl font-semibold text-navy group-hover:text-olive sm:col-span-3 sm:text-3xl">{e.name}</span>
+                <span className="text-sm leading-relaxed text-navy/65 sm:col-span-5">{e.description}</span>
+                <span className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-navy/55 sm:col-span-2">{e.players}{e.note ? ` · ${e.note}` : ""}</span>
+                <span className="hidden font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy group-hover:translate-x-1 sm:col-span-1 sm:block sm:text-right">→</span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="grid gap-6 md:grid-cols-2">
-          {experiences.map((e, i) => (
-            <Reveal key={e.id} delay={i * 60}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-sm border border-navy/15 bg-warmwhite">
-                <div className="relative aspect-[16/9] overflow-hidden">
-                  <Image src={images[e.id]} alt={`${e.name} at Echo Esports Gaming Cafe`} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 50vw" />
-                  <span className="absolute left-4 top-4 rounded-sm bg-signature px-3 py-1.5 font-mono text-[0.65rem] font-bold tracking-[0.24em] text-warmwhite">0{i + 1} / 05</span>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-olive">{e.tagline}</p>
-                  <h2 className="display mt-2 text-4xl font-semibold text-navy">{e.name}</h2>
-                  <p className="mt-3 flex-1 leading-relaxed text-navy/70">{e.description}</p>
-                  <p className="mt-3 text-sm text-navy/60">{e.players}{e.note ? ` · ${e.note}` : ""}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    <Link href={e.href} className="inline-flex items-center gap-2 rounded-sm bg-navy px-5 py-3 font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-warmwhite hover:bg-olive">Explore {e.name} <ArrowRight className="h-3.5 w-3.5" /></Link>
-                    <Link href="/booking" className="inline-flex items-center gap-2 rounded-sm border border-navy/30 px-5 py-3 font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-navy hover:bg-cream">Book Now</Link>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-        <p className="mt-8 text-sm text-navy/60">Also at the café: snacks and refreshments at the counter, plus Echo merch on the wall — enquire to confirm what&apos;s available at your branch. Tournaments, memberships and other extras are not confirmed yet. See <Link href="/pricing" className="underline underline-offset-4">pricing</Link> for current rates (enquiry only — no rates are published online).</p>
-        <p className="mt-2 text-xs text-navy/50">Venue photographs are real photographs supplied by the owner; controller, squad and arena images are generated for this site and are never presented as venue photographs.</p>
+        <p className="eyebrow text-olive">Not sure where to start?</p>
+        <h2 className="display mt-4 text-[clamp(1.9rem,4vw,2.8rem)] font-semibold text-navy">Find your frequency.</h2>
+        <div className="mt-8"><FrequencyMatcher /></div>
+        <p className="mt-8 text-sm text-navy/60">Still deciding? <Link href="/booking" className="font-medium text-navy underline underline-offset-4">Book a session <ArrowRight className="inline h-4 w-4" /></Link> — the café confirms availability and rates after you send the enquiry.</p>
       </section>
       <FinalCta />
     </>

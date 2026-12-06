@@ -55,16 +55,17 @@ export default function BookingFlow() {
   const canNext2 = date !== "" && time !== "";
   const canNext3 = name.trim().length >= 2;
 
-  const field = "w-full rounded-sm border border-navy/25 bg-warmwhite px-3.5 py-3 text-sm text-navy outline-none focus:border-navy";
+  const field = "w-full rounded-full border border-navy/25 bg-warmwhite px-4 py-3 text-sm text-navy outline-none focus:border-navy";
   const label = "mb-1.5 block font-mono text-[0.65rem] uppercase tracking-[0.22em] text-navy/60";
-  const chip = (active: boolean) => `rounded-sm border px-3.5 py-2.5 text-sm font-medium transition-colors ${active ? "border-navy bg-navy text-warmwhite" : "border-navy/25 bg-warmwhite text-navy hover:border-navy"}`;
+  const chip = (active: boolean) => `rounded-full border px-3.5 py-2.5 text-sm font-medium transition-colors ${active ? "border-navy bg-navy text-warmwhite" : "border-navy/25 bg-warmwhite text-navy hover:border-navy"}`;
 
   return (
     <div>
-      {/* Stepper */}
-      <ol className="mb-8 flex flex-wrap gap-2" aria-label="Booking steps">
+      {/* Stepper — horizontal timeline with connecting line */}
+      <ol className="relative mb-8 flex flex-wrap gap-2" aria-label="Booking steps">
+        <span className="absolute left-0 right-0 top-1/2 hidden border-t border-navy/20 sm:block" aria-hidden="true" />
         {["Branch & experience", "Session", "Your details", "Review", "Player pass"].map((s, i) => (
-          <li key={s} className={`flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.16em] ${step === i + 1 ? "bg-navy text-warmwhite" : step > i + 1 ? "bg-olive text-warmwhite" : "bg-navy/8 text-navy/60"}`}>
+          <li key={s} className={`relative z-10 flex items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[0.65rem] uppercase tracking-[0.16em] ${step === i + 1 ? "bg-navy text-warmwhite" : step > i + 1 ? "bg-olive text-warmwhite" : "bg-warmwhite text-navy/60 ring-1 ring-navy/20"}`}>
             {step > i + 1 ? <Check className="h-3.5 w-3.5" /> : <span>0{i + 1}</span>} {s}
           </li>
         ))}
@@ -84,7 +85,7 @@ export default function BookingFlow() {
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {experiences.map((e) => (
-              <button key={e.id} type="button" onClick={() => setExperience(e.id)} aria-pressed={experience === e.id} className={`rounded-sm border-2 p-5 text-left transition-colors ${experience === e.id ? "border-navy bg-cream" : "border-navy/15 bg-warmwhite hover:border-navy/40"}`}>
+              <button key={e.id} type="button" onClick={() => setExperience(e.id)} aria-pressed={experience === e.id} className={`rounded-2xl border-2 p-5 text-left transition-colors ${experience === e.id ? "border-navy bg-cream" : "border-navy/15 bg-warmwhite hover:border-navy/40"}`}>
                 <span className="flex items-center justify-between">
                   <span className="font-display text-2xl font-semibold uppercase text-navy">{e.name}</span>
                   {experience === e.id && <Check className="h-5 w-5 text-olive" />}
@@ -95,7 +96,7 @@ export default function BookingFlow() {
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => setStep(2)} className="mt-6 rounded-sm bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Continue →</button>
+          <button type="button" onClick={() => setStep(2)} className="mt-6 btn-pill bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Continue →</button>
         </div>
       )}
 
@@ -130,8 +131,8 @@ export default function BookingFlow() {
           </div>
           {error && <p role="alert" className="mt-4 text-sm font-medium text-red-800">{error}</p>}
           <div className="mt-6 flex gap-3">
-            <button type="button" onClick={() => setStep(1)} className="rounded-sm border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy">← Back</button>
-            <button type="button" onClick={() => { if (!canNext2) { setError("Please choose a preferred date and start time."); return; } setError(""); setStep(3); }} className="rounded-sm bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Continue →</button>
+            <button type="button" onClick={() => setStep(1)} className="btn-pill border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy">← Back</button>
+            <button type="button" onClick={() => { if (!canNext2) { setError("Please choose a preferred date and start time."); return; } setError(""); setStep(3); }} className="btn-pill bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Continue →</button>
           </div>
         </div>
       )}
@@ -156,8 +157,8 @@ export default function BookingFlow() {
           </div>
           {error && <p role="alert" className="mt-4 text-sm font-medium text-red-800">{error}</p>}
           <div className="mt-6 flex gap-3">
-            <button type="button" onClick={() => setStep(2)} className="rounded-sm border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy">← Back</button>
-            <button type="button" onClick={() => { if (!canNext3) { setError("Please enter your name so the café knows who is enquiring."); return; } setError(""); setStep(4); }} className="rounded-sm bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Review enquiry →</button>
+            <button type="button" onClick={() => setStep(2)} className="btn-pill border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy">← Back</button>
+            <button type="button" onClick={() => { if (!canNext3) { setError("Please enter your name so the café knows who is enquiring."); return; } setError(""); setStep(4); }} className="btn-pill bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Review enquiry →</button>
           </div>
         </div>
       )}
@@ -165,7 +166,7 @@ export default function BookingFlow() {
       {step === 4 && (
         <div>
           <h2 className="display text-3xl font-semibold text-navy">Review your enquiry</h2>
-          <dl className="mt-5 divide-y divide-navy/10 rounded-sm border border-navy/15 bg-cream">
+          <dl className="mt-5 divide-y divide-navy/10 rounded-2xl border border-navy/15 bg-cream">
             {[["Branch", branchLabel], ["Experience", expName], ["Preferred date", date], ["Preferred time", time], ["Duration", duration], ["Players", String(players)], ["Name", name], ...(phone ? [["Contact", phone]] as [string, string][] : []), ...(notes ? [["Notes", notes]] as [string, string][] : []), ["Estimated cost", "Enquire for current rates"]].map(([k, v]) => (
               <div key={k} className="flex flex-col gap-0.5 px-5 py-3 sm:flex-row sm:justify-between">
                 <dt className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-navy/55">{k}</dt>
@@ -175,8 +176,8 @@ export default function BookingFlow() {
           </dl>
           <p className="mt-3 text-xs leading-relaxed text-navy/60">No rates are published on the café&apos;s official website, so no estimate is shown. The café confirms pricing when it replies.</p>
           <div className="mt-6 flex gap-3">
-            <button type="button" onClick={() => setStep(3)} className="rounded-sm border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy">← Back</button>
-            <button type="button" onClick={() => setStep(5)} className="rounded-sm bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Get my player pass →</button>
+            <button type="button" onClick={() => setStep(3)} className="btn-pill border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-navy">← Back</button>
+            <button type="button" onClick={() => setStep(5)} className="btn-pill bg-navy px-7 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-warmwhite hover:bg-olive">Get my player pass →</button>
           </div>
         </div>
       )}
@@ -184,9 +185,10 @@ export default function BookingFlow() {
       {step === 5 && (
         <div>
           <h2 className="display text-3xl font-semibold text-navy">Your player pass</h2>
-          {/* Arcade-ticket style pass */}
-          <div className="relative mt-6 overflow-hidden rounded-md border-2 border-dashed border-navy/40 bg-cream">
+          {/* Player pass — clean bordered panel with a violet rail (no ticket styling) */}
+          <div className="relative mt-6 overflow-hidden rounded-2xl border border-navy/20 bg-cream">
             <div className="flex flex-col sm:flex-row">
+              <div className="w-full bg-olive sm:w-2" aria-hidden="true" />
               <div className="flex-1 px-6 py-6">
                 <div className="flex items-center justify-between">
                   <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-olive">Echo Esports Gaming Cafe</p>
@@ -203,8 +205,8 @@ export default function BookingFlow() {
                   <div><p className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-navy/50">Est. cost</p><p className="font-medium text-navy">Enquire</p></div>
                 </div>
               </div>
-              <div className="flex items-center justify-center border-t-2 border-dashed border-navy/40 bg-navy px-6 py-5 sm:border-l-2 sm:border-t-0">
-                <p className="text-center font-display text-xl font-semibold uppercase leading-tight text-warmwhite sm:[writing-mode:vertical-rl]">Booking request<br />— not confirmed —</p>
+              <div className="flex items-center justify-center bg-navy px-6 py-5">
+                <p className="text-center font-display text-xl font-semibold uppercase leading-tight text-warmwhite">Booking request<br />— not confirmed —</p>
               </div>
             </div>
           </div>
@@ -212,13 +214,13 @@ export default function BookingFlow() {
             This is an enquiry, not a confirmed booking. Send it to {branch.name} on WhatsApp — the café will confirm availability and pricing. Nothing has been sent yet.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <a href={whatsappLink(message, branchId)} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm bg-olive px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-warmwhite hover:bg-oliveDeep">
+            <a href={whatsappLink(message, branchId)} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center gap-2 btn-pill bg-olive px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-warmwhite hover:bg-oliveDeep">
               <MessageCircle className="h-4 w-4" /> Send on WhatsApp
             </a>
-            <a href={branch.phoneHref} className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-navy hover:bg-cream">
+            <a href={branch.phoneHref} className="inline-flex flex-1 items-center justify-center gap-2 btn-pill border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-navy hover:bg-cream">
               <Phone className="h-4 w-4" /> Call {branch.phoneDisplay}
             </a>
-            <button type="button" onClick={() => { navigator.clipboard.writeText(message).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); }); }} className="inline-flex flex-1 items-center justify-center gap-2 rounded-sm border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-navy hover:bg-cream">
+            <button type="button" onClick={() => { navigator.clipboard.writeText(message).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2500); }); }} className="inline-flex flex-1 items-center justify-center gap-2 btn-pill border border-navy/30 px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-navy hover:bg-cream">
               <Copy className="h-4 w-4" /> {copied ? "Copied!" : "Copy summary"}
             </button>
           </div>
